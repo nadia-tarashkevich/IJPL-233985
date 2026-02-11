@@ -8,8 +8,16 @@
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.nadiatarashkevich.ijpl233985.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.nadiatarashkevich.ijpl233985.startup.MyProjectActivity" />
-    </extensions>
+
+    <actions>
+        <action id="com.github.nadiatarashkevich.ijpl233985.ShowTestDialogAction"
+                class="com.github.nadiatarashkevich.ijpl233985.ShowTestDialogAction"
+                text="Show test"
+                description="Show the test dialog">
+        </action>
+
+        <reference ref="com.github.nadiatarashkevich.ijpl233985.ShowTestDialogAction">
+            <add-to-group group-id="MainToolbarRight" anchor="last"/>
+        </reference>
+    </actions>
 </idea-plugin>
